@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple App</title>
+</head>
+<body>
+    <h1>Simple Frontend + Backend</h1>
+    <input type="text" id="name" placeholder="Enter your name">
+    <br>
+    <button onclick="sendName()">Send to Backend</button>
+    <p id="response"></p>
+
+    <script>
+        async function sendName() {
+            const name = document.getElementById('name').value;
+            const res = await fetch('http://backend:3000/greet', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name })
+            });
+            const data = await res.json();
+            document.getElementById('response').innerText = data.message;
+        }
+    </script>
+</body>
+</html>
